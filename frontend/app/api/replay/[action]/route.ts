@@ -14,7 +14,8 @@ export async function POST(
     return Response.json({ detail: "Unknown replay action" }, { status: 404 });
   }
 
-  const backendUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+  const backendUrl =
+    process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
   const headers = new Headers({ "Content-Type": "application/json" });
   const ingestionKey = serverOnlyIngestionKey();
   if (ingestionKey) headers.set("X-Ingestion-Key", ingestionKey);

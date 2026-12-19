@@ -96,6 +96,28 @@ The CSV files are local/user-supplied data and are not redistributed as a claim 
 
 The repository keeps backend dependencies in `backend/requirements.txt` and frontend dependencies in `frontend/package.json`.
 
+#### Run the full stack with Docker Compose
+
+From the repository root, copy the example settings and start all services:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Compose starts PostgreSQL, applies backend migrations and demo seed data, then starts the API and frontend. Open <http://localhost:3000> for the application and <http://localhost:8000/docs> for the API documentation. Stop the services with `docker compose down`; database data remains in the named volume. Use `docker compose down -v` only when you want to delete that data.
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+```
+
+#### Run services directly on your machine
+
+The following setup is an alternative to running the full stack in Docker:
+
 ```bash
 git clone <your-repo-url> iiitr-amit-kumar-hackathon
 cd iiitr-amit-kumar-hackathon
